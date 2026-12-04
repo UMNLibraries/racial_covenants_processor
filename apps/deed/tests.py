@@ -635,7 +635,7 @@ class DeedPagePrevNextTests(TestCase):
         self.assertEqual(deed_page_2.next_next_deedpage, None)
 
     # Washington County examples
-    def test_prev_next_wash_split_page(self):
+    def test_prev_next_washington_split_page(self):
         """Does deedpage find correct prev/next images and deedpage records??
         """
 
@@ -669,7 +669,7 @@ class DeedPagePrevNextTests(TestCase):
         self.assertEqual(deed_page_2.next_next_deedpage, None)
 
     # Forsyth County examples
-    def test_prev_next_wash_split_page(self):
+    def test_prev_next_forsyth_book_page(self):
         """Does deedpage find correct prev/next images and deedpage records??
         """
 

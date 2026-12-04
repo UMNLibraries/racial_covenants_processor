@@ -77,8 +77,8 @@ def paginate_deedpage_df(df, matches_only=False):
     if "page_num" not in df.columns:
         df['page_num'] = None
     
-    df['page_num'].replace('NONE', None, inplace=True)
-    df['page_num'].replace('', None, inplace=True)
+    df['page_num'] = df['page_num'].replace('NONE', None)
+    df['page_num'] = df['page_num'].replace('', None)
 
     df["page_num"] = pd.to_numeric(df["page_num"])
 
@@ -90,12 +90,12 @@ def paginate_deedpage_df(df, matches_only=False):
         df["doc_type"] = ''
 
     if 'batch_id' in df.columns:
-        df['batch_id'].fillna('', inplace=True)
+        df['batch_id'] = df['batch_id'].fillna('')
     else:
         df['batch_id'] = ''
 
     if 'doc_alt_id' in df.columns:
-        df['doc_alt_id'].fillna('', inplace=True)
+        df['doc_alt_id'] = df['doc_alt_id'].fillna('')
     else:
         df['doc_alt_id'] = ''
 
