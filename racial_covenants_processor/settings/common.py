@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -292,3 +293,9 @@ try:
     from .local_settings import *
 except:
     pass
+
+# Never dispatch the real PMTiles bake Lambda from the test runner, whatever
+# local_settings or the environment say. Tests that need a name set it with
+# override_settings.
+if len(sys.argv) > 1 and sys.argv[1] == "test":
+    PMTILES_LAMBDA_NAME = ""
