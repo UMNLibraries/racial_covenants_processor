@@ -353,9 +353,24 @@ def tag_prev_next_image_sql(workflow, matches_only=False):
             'prev_page_image_lookup',
             'next_page_image_lookup',
             'next_next_page_image_lookup'
-        ]].drop_duplicates().fillna(value=''),
+        ]].drop_duplicates(),
         how="left",
         on="s3_lookup"
+    )
+
+    # doc_page_count is an IntegerField(null=True): missing values must be None, not ''.
+    # Only the text image fields get filled with ''.
+    text_cols = [
+        'prev_page_image_web',
+        'next_page_image_web',
+        'next_next_page_image_web',
+        'prev_page_image_lookup',
+        'next_page_image_lookup',
+        'next_next_page_image_lookup'
+    ]
+    update_df[text_cols] = update_df[text_cols].fillna('')
+    update_df['doc_page_count'] = update_df['doc_page_count'].astype(object).where(
+        update_df['doc_page_count'].notna(), None
     )
 
     print("Updating db objects...")
