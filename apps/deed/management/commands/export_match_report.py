@@ -62,7 +62,7 @@ class Command(BaseCommand):
 
             image_terms_df = pd.DataFrame.from_dict(image_terms)
             image_terms_df.rename(columns={'matched_terms__term': 'terms'}, inplace=True)
-            image_terms_df['terms'].fillna('', inplace=True)
+            image_terms_df['terms'] = image_terms_df['terms'].fillna('')
             image_terms_df = image_terms_df.groupby([
                 'pk'
             ]).agg({'terms': lambda x: ', '.join(x)}).reset_index()

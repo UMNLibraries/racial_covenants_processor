@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -284,11 +285,17 @@ AWS_S3_REGION_NAME = "us-east-2"
 
 # Blank disables the PMTiles bake trigger entirely, which is what we want in
 # tests and local dev.
-PMTILES_LAMBDA_NAME = ""
+PMTILES_LAMBDA_NAME = "mp-covenants-pmtiles-export"
 # Shared secret the bake Lambda presents to the pmtiles callback view.
-PMTILES_CALLBACK_TOKEN = ""
+PMTILES_CALLBACK_TOKEN = os.environ.get("PMTILES_CALLBACK_TOKEN")
 
 try:
     from .local_settings import *
 except:
     pass
+
+# Never dispatch the real PMTiles bake Lambda from the test runner, whatever
+# local_settings or the environment say. Tests that need a name set it with
+# override_settings.
+if len(sys.argv) > 1 and sys.argv[1] == "test":
+    PMTILES_LAMBDA_NAME = ""
