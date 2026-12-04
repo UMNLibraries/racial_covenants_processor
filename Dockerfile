@@ -16,13 +16,14 @@ RUN apt-get install -y build-essential
 RUN apt-get install -y git
 # RUN add-apt-repository ppa:ubuntugis-unstable/ppa
 RUN add-apt-repository ppa:ubuntugis/ubuntugis-unstable
-# RUN add-apt-repository ppa:deadsnakes/ppa
+# Ubuntu 24.04 only ships Python 3.12; deadsnakes provides 3.15
+RUN add-apt-repository ppa:deadsnakes/ppa
 RUN apt-get update
 
 # install gdal
 RUN apt install -y gdal-bin libgdal-dev
 
-# Install py311 from deadsnakes repository
+# Install py315 from deadsnakes repository
 # RUN apt-get install -y python3.15
 RUN apt-get install -y python3.15-dev
 # RUN apt-get install -y python3-pip
@@ -30,7 +31,7 @@ RUN apt-get install -y python3.15-venv
 
 # Virtual python environment
 ENV VIRTUAL_ENV=/opt/venv
-RUN python3 -m venv $VIRTUAL_ENV
+RUN python3.15 -m venv $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
 # install dependencies
